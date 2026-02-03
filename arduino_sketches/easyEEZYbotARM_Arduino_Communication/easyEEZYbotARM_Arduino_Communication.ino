@@ -44,10 +44,12 @@
 #define VERSION "3.1"
 #define BUZZER_PIN 5 // buzzer to featherwing pin 5, 470 ohm resistor
 #define ACTION_TIME_PERIOD 1000
-const int SERVO1_PIN = 1; // servo pin for joint 1
-const int SERVO2_PIN = 2; // servo pin for joint 2
-const int SERVO3_PIN = 3; // servo pin for joint 3
-const int SERVO0_PIN = 0; // servo pin for end effector
+
+#define SERVO0_PIN 8 // servo pin for end effector
+#define SERVO1_PIN 9 // servo pin for joint 1
+#define SERVO2_PIN 10 // servo pin for joint 2
+#define SERVO3_PIN 11 // servo pin for joint 3
+
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
   Variables                                                                      *
@@ -84,10 +86,10 @@ float last_servoAngle_EE = floatFromPC0;
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
   Instatiate clasess for libraries                                               *
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-ServoEasing Servo1(PCA9685_DEFAULT_ADDRESS, &Wire);
-ServoEasing Servo2(PCA9685_DEFAULT_ADDRESS, &Wire);
-ServoEasing Servo3(PCA9685_DEFAULT_ADDRESS, &Wire);
-ServoEasing Servo0(PCA9685_DEFAULT_ADDRESS, &Wire);
+ServoEasing Servo1;
+ServoEasing Servo2;
+ServoEasing Servo3;
+ServoEasing Servo0;
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
   START OF PROGRAM (Setup)                                                       *

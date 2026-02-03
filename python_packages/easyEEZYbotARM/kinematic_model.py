@@ -19,16 +19,10 @@
 # ------------------------------------------#
 
 from math import *  # for maths
-import matplotlib.pyplot as plt  # for plotting
-from mpl_toolkits.mplot3d import Axes3D  # for 3D plotting
-# [PUNCH LIST] NEED TO DO SOMETHING ABOUT THIS -> SAME AS ABOVE !
-import mpl_toolkits.mplot3d as a3
 import numpy as np  # for vector arithmetic
 import pathlib  # for dealing with files
 # [PUNCH LIST] needed? -> it's only used to generate a random number, I should be able to delete (pending)
 import scipy as sp
-# [PUNCH LIST] needed for plotting the complex hull -> I think i can do this in another way!
-import pylab as pl
 from scipy.spatial import ConvexHull
 import pickle  # used for saving python files
 
@@ -396,6 +390,8 @@ class EEZYbotARM:
         fig, ax -> matplotlib figure and axes objects showing position of all actuator joints and links in world frame
 
         """
+        import matplotlib.pyplot as plt
+        from mpl_toolkits.mplot3d import Axes3D
 
         # Use **kwargs if provided, otherwise use current values
         q1 = kwargs.get('q1', self.q1)
@@ -625,6 +621,9 @@ class EEZYbotARM:
         fig, ax -> matplotlib figure and axes objects showing position of all actuator joints and links in world frame
 
         """
+        import matplotlib.pyplot as plt
+        import mpl_toolkits.mplot3d as a3
+        import pylab as pl
 
         # Use **kwargs if provided, otherwise use current values
         q1 = kwargs.get('q1', self.q1)
@@ -871,6 +870,9 @@ class EEZYbotARM:
         x_EE, y_EE, z_EE -> position of the end effector in the world frame (mm)
 
         """
+        import matplotlib.pyplot as plt
+        from mpl_toolkits.mplot3d import Axes3D
+
         # DH parameters (Proximal Convention),
         L1 = self.L1
         L2 = self.L2
@@ -1013,6 +1015,9 @@ class EEZYbotARM:
         return endEffectorPointsXYZ
 
     def createWorkspaceConvexHull(self):
+        import matplotlib.pyplot as plt
+        import mpl_toolkits.mplot3d as a3
+        import pylab as pl
 
         # Load the numpy array of sampled workspace end effector points
         print("Loading numpy array {}{}".format(

@@ -216,7 +216,7 @@ class arduinoController:
 
         return message
 
-    def communicate(self, data, delay_between_commands=5):
+    def communicate(self, data, delay_between_commands=0):
         """
         --Description--
         Function runs a test to check communications with Arduino!

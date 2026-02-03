@@ -342,18 +342,6 @@ class EEZYbotARM:
 
         q2 = q2_a + q2_b  # NOTE there's some more work to do here to make this correctly summation or subtraction dependant on the position of the arm!
 
-        # Print the input world frame position of the end effector
-        print('Input Position of End Effector: \n')
-        print('x_EE: {}'.format(x_EE))
-        print('y_EE: {}'.format(y_EE))
-        print('z_EE: {} \n'.format(z_EE))
-
-        # Print the output joint angles
-        print('Ouput joint angles: \n')
-        print('q1: {:+.2f}'.format(q1 * 180/pi))
-        print('q2: {:+.2f}'.format(q2 * 180/pi))
-        print('q3: {:+.2f} \n'.format(q3 * 180/pi))
-
         # round values
         q1 = round(q1 * 180/pi, 2)
         q2 = round(q2 * 180/pi, 2)
